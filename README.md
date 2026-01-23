@@ -1,6 +1,6 @@
 # actix-allow-deny-middleware
 
-Forked from the now deleted (original)[https://github.com/chriswk/actix-allow-deny-middleware]…
+Forked from the now deleted [original](https://github.com/chriswk/actix-allow-deny-middleware)…
 
 ## Actix middlewares
 
