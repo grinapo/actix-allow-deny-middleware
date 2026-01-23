@@ -19,7 +19,7 @@ use tracing::trace;
 
 /// This should be loaded as the first middleware, as in, last in the sequence of wrap()
 /// Actix loads middlewares in bottom up fashion, and if the request's IP address is not in the allow list, it will be denied, and there is no point in continuing to process the request.
-
+///
 /// # Examples
 /// ```no_run
 /// use actix_web::{web, App, HttpServer, HttpResponse, Error};
@@ -175,7 +175,7 @@ where
 
     fn call(&self, req: ServiceRequest) -> Self::Future {
         if let Some(actual_ip) = req.connection_info().realip_remote_addr() {
-            if !self.allow_list.allows(&actual_ip) {
+            if !self.allow_list.allows(actual_ip) {
                 trace!("Ip: {} was not in allow list. Denying", actual_ip);
                 return Box::pin(async move {
                     Err(actix_web::error::ErrorForbidden(

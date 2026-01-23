@@ -15,7 +15,7 @@ use tracing::trace;
 
 /// This should be loaded as the first middleware, as in, last in the sequence of wrap()
 /// Actix loads middlewares in bottom up fashion, and if the request's IP address is in the deny list, it will be denied, and there is no point in continuing to process the request.
-
+///
 /// # Examples
 /// ```no_run
 /// use actix_web::{web, App, HttpServer, HttpResponse, Error};
@@ -166,16 +166,16 @@ where
                     ))
                 });
             }
-        } else if let Some(peer_ip) = req.peer_addr() {
-            if self.deny_list.denies(&peer_ip.ip().to_string()) {
+        } else if let Some(peer_ip) = req.peer_addr() &&
+            self.deny_list.denies(&peer_ip.ip().to_string()) {
                 trace!("Ip [{}] was found in deny list. Blocking", peer_ip.ip());
                 return Box::pin(async move {
                     Err(actix_web::error::ErrorForbidden(
                         "IP address was found in the disallow list",
                     ))
                 });
-            }
         }
+
         Box::pin(self.service.call(req))
     }
 }
