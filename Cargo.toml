@@ -10,7 +10,7 @@ description = "Middlewares for denying or allowing IPv4 and IPv6 ranges"
 [dependencies]
 actix-service = { version = "2.0.3" }
 actix-web = { version = "4.12.0", default-features = false }
-ipnet = { version = "2.11.0" }
+ipnet = { version = "2.12.0" }
 tracing = "0.1.44"
 
 [dev-dependencies]
